@@ -1,0 +1,71 @@
+{
+  "name": "gearshift",
+  "displayName": "GearShift — Claude Model Switcher",
+  "description": "A stick-shift panel for switching Claude Code models mid-session, right inside VS Code.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onCommand:gearshift.open"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gearshift.open",
+        "title": "GearShift: Open Panel",
+        "category": "GearShift"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "gearshift.open",
+        "key": "ctrl+alt+g",
+        "mac": "cmd+alt+g"
+      }
+    ],
+    "configuration": {
+      "title": "GearShift",
+      "properties": {
+        "gearshift.terminalName": {
+          "type": "string",
+          "default": "",
+          "description": "Send commands only to the terminal with this exact name. Leave blank to use whichever terminal is currently active."
+        },
+        "gearshift.pressEnter": {
+          "type": "boolean",
+          "default": true,
+          "description": "Press Enter automatically after typing the /model command. Turn off if you'd rather review the command before running it."
+        },
+        "gearshift.soundEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play a gear-shift clunk sound when you shift gears."
+        },
+        "gearshift.gears": {
+          "type": "array",
+          "description": "The six gear positions. 'id' is the label shown on the gauge (e.g. 1, 2, 3, R), 'label' is the caption on the button, 'command' is exactly what gets typed into the terminal.",
+          "default": [
+            { "id": "1", "label": "HAIKU",     "command": "/model claude-haiku-4-5-20251001" },
+            { "id": "2", "label": "SONNET",    "command": "/model claude-sonnet-5" },
+            { "id": "3", "label": "SONNET 1M", "command": "/model claude-sonnet-5[1m]" },
+            { "id": "4", "label": "OPUS",      "command": "/model claude-opus-4-8" },
+            { "id": "5", "label": "FABLE",     "command": "/model claude-fable-5" },
+            { "id": "R", "label": "DEFAULT",   "command": "/model default" }
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" },
+              "command": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

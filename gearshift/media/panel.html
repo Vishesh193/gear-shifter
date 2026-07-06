@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy"
+  content="default-src 'none'; style-src {{cspSource}} 'unsafe-inline'; script-src 'nonce-{{nonce}}' {{cspSource}}; font-src {{cspSource}};" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="stylesheet" href="{{styleUri}}" />
+<title>GearShift</title>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="logo">GEAR<span class="accent">SHIFT</span></div>
+    <div class="tagline">for Claude Code</div>
+  </header>
+
+  <main class="console">
+
+    <section class="gauge">
+      <div class="gauge-dial">
+        <svg viewBox="0 0 120 70" class="dial-svg">
+          <path d="M10,65 A50,50 0 0 1 110,65" fill="none" stroke="var(--dial-track)" stroke-width="6" stroke-linecap="round"/>
+          <path d="M10,65 A50,50 0 0 1 60,15" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+          <path d="M85,25 A50,50 0 0 1 110,65" fill="none" stroke="var(--danger)" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+          <line id="needle" x1="60" y1="65" x2="60" y2="22" stroke="var(--needle)" stroke-width="2.5" stroke-linecap="round" />
+          <circle cx="60" cy="65" r="4" fill="var(--needle)" />
+        </svg>
+      </div>
+      <div class="gauge-readout">
+        <div class="gauge-num" id="gauge-num">R</div>
+        <div class="gauge-label" id="gauge-label">DEFAULT</div>
+        <div class="gauge-cmd" id="gauge-cmd">/model default</div>
+      </div>
+    </section>
+
+    <section class="gearbox">
+      <div class="shifter-container">
+        <!-- Top labels container (populated dynamically) -->
+        <div class="shifter-labels top" id="shifter-labels-top"></div>
+
+        <!-- Shifter Gate & Knob -->
+        <div class="shifter-gate-area">
+          <div class="gate-plate" id="gate-plate">
+            <!-- Dynamic 3D slots -->
+            <div class="gate-slots">
+              <svg viewBox="0 0 220 220" class="slots-svg" id="slots-svg">
+                <g id="slots-group"></g>
+              </svg>
+            </div>
+
+            <!-- Shifter metal rod stick -->
+            <div class="shifter-stick" id="shifter-stick"></div>
+
+            <!-- Center collar -->
+            <div class="shifter-collar"></div>
+
+            <!-- Moving Shifter Knob -->
+            <div class="shifter-knob" id="shifter-knob">
+              <div class="knob-cap" id="knob-cap"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom labels container (populated dynamically) -->
+        <div class="shifter-labels bottom" id="shifter-labels-bottom"></div>
+      </div>
+      <div class="knob-caption">DRAG THE KNOB OR CLICK LABELS TO SHIFT</div>
+    </section>
+
+  </main>
+
+  <footer class="ticker-wrap">
+    <div class="ticker" id="ticker"></div>
+  </footer>
+
+  <script nonce="{{nonce}}">
+    window.__GEARS__ = __GEARS_JSON__;
+    window.__SOUND_ENABLED__ = __SOUND_ENABLED__;
+  </script>
+  <script nonce="{{nonce}}" src="{{scriptUri}}"></script>
+</body>
+</html>
